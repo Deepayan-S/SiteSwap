@@ -318,15 +318,14 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ content: text });
 
         } catch (error: any) {
-            // Fallback to gemini-1.5-pro if Flash fails (truncation or error)
-            // Pro has a larger output window and follows structure instructions better
-            console.warn(`Model ${modelName} failed, falling back to models/gemini-1.5-pro for reliability. Error:`, error.message);
+            // Fallback to gemini-2.5-flash (Retry) if first attempt fails
+            console.warn(`Model ${modelName} failed, retrying with models/gemini-flash-latest. Error:`, error.message);
 
             // Add a substantial delay before retrying to help with rate limits (10 seconds)
             await new Promise(resolve => setTimeout(resolve, 10000));
 
             const fallbackModel = genAI.getGenerativeModel({
-                model: "models/gemini-1.5-pro", // Switch to reliable Pro model
+                model: "models/gemini-flash-latest",
             });
             try {
                 const result = await fallbackModel.generateContent(finalPrompt);
