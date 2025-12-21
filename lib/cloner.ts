@@ -20,7 +20,7 @@ export async function fetchPage(url: string): Promise<ClonedPage> {
                 executablePath: await chromium.executablePath('https://github.com/Sparticuz/chromium/releases/download/v123.0.1/chromium-v123.0.1-pack.tar'),
                 headless: (chromium as any).headless,
                 ignoreHTTPSErrors: true,
-            });
+            } as any);
         } else {
             // Local Development Environment
             // Dynamic import to prevent Vercel from trying to bundle full puppeteer
