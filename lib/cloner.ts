@@ -17,7 +17,7 @@ export async function fetchPage(url: string): Promise<ClonedPage> {
             browser = await puppeteerCore.launch({
                 args: (chromium as any).args,
                 defaultViewport: (chromium as any).defaultViewport,
-                executablePath: await chromium.executablePath('https://github.com/Sparticuz/chromium/releases/download/v123.0.1/chromium-v123.0.1-pack.tar'),
+                executablePath: await chromium.executablePath('https://github.com/Sparticuz/chromium/releases/download/v119.0.0/chromium-v119.0.0-pack.tar'),
                 headless: (chromium as any).headless,
                 ignoreHTTPSErrors: true,
             } as any);
