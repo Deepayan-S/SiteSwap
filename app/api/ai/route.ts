@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import * as cheerio from 'cheerio';
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
     try {
@@ -318,14 +318,15 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ content: text });
 
         } catch (error: any) {
-            // Fallback to gemini-2.5-flash if 429 or other error
-            console.warn(`Model ${modelName} failed, falling back to models/gemini-2.5-flash. Error:`, error.message);
+            // Fallback to gemini-1.5-pro if Flash fails (truncation or error)
+            // Pro has a larger output window and follows structure instructions better
+            console.warn(`Model ${modelName} failed, falling back to models/gemini-1.5-pro for reliability. Error:`, error.message);
 
             // Add a substantial delay before retrying to help with rate limits (10 seconds)
             await new Promise(resolve => setTimeout(resolve, 10000));
 
             const fallbackModel = genAI.getGenerativeModel({
-                model: "models/gemini-2.5-flash",
+                model: "models/gemini-1.5-pro", // Switch to reliable Pro model
             });
             try {
                 const result = await fallbackModel.generateContent(finalPrompt);

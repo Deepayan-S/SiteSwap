@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchPage } from '@/lib/cloner';
 
-export const maxDuration = 60; // Allow up to 60 seconds (requires Vercel Pro for >10s usually, but good to set)
+export const maxDuration = 300; // Allow up to 5 minutes for Pro users (Hobby capped at 60s)
 
 export async function POST(req: NextRequest) {
     try {
