@@ -81,7 +81,7 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4">
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold tracking-tight lg:text-5xl mb-4">PixelTwin Studio</h1>
+        <h1 className="text-4xl font-bold tracking-tight lg:text-5xl mb-4">SiteSwap</h1>
         <p className="text-muted-foreground">Clone any website and make it yours.</p>
       </div>
 

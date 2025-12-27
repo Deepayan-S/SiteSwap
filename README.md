@@ -1,6 +1,6 @@
-# PixelTwin - AI Website Cloner & Editor
+# SiteSwap - AI Website Cloner & Editor
 
-PixelTwin is a powerful Next.js application that allows you to clone existing websites, modify their content using AI, and completely swap their themes while preserving the original layout.
+SiteSwap is a powerful Next.js application that allows you to clone existing websites, modify their content using AI, and completely swap their themes while preserving the original layout.
 
 ## Features
 
@@ -30,8 +30,8 @@ PixelTwin is a powerful Next.js application that allows you to clone existing we
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/your-username/pixeltwin.git
-    cd pixeltwin
+    git clone https://github.com/your-username/siteswap.git
+    cd siteswap
     ```
 
 2.  Install dependencies:
